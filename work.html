@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>작품 | 서냥 웹툰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="gnb">
+    <a class="brand" href="index.html">서냥<b>웹툰</b></a>
+    <nav><a href="index.html#works">작품</a><a href="index.html#about">작가소개</a></nav>
+  </header>
+  <main class="wrap" id="page"></main>
+  <footer>© 2026 서냥(이서희). 모든 작품의 무단 전재를 금합니다.</footer>
+
+  <script src="works.js"></script>
+  <script src="episodes.js"></script>
+  <script src="common.js"></script>
+  <script>
+    var w = findWork(), eps = episodes(w);
+    document.title = w.title + ' | 서냥 웹툰';
+    var info = [['구분', w.type === 'solo' ? '개인작' : '협업작 (학산문화사)'], ['참여', w.role], ['장르', w.genre], ['제작', w.period], ['분량', w.amount], ['툴', w.tool], ['성과', w.award]]
+      .filter(function (r) { return r[1]; })
+      .map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+    var sheets = '';
+    for (var i = 1; i <= w.sheets; i++) sheets += '<img src="assets/sheet/' + w.id + '-' + i + '.jpg" alt="' + w.title + ' 캐릭터 ' + i + '" loading="lazy">';
+    document.getElementById('page').innerHTML =
+      '<section class="work-head" style="--s:' + w.soft + '">' +
+        '<img src="assets/thumb/' + w.id + '.jpg" alt="' + w.title + ' 썸네일">' +
+        '<div>' + badge(w) + '<h1>' + w.title + '</h1><p class="credit">' + w.credit + '</p><p>' + w.story + '</p>' +
+        '<dl>' + info + '</dl>' +
+        '<a class="btn" href="viewer.html?id=' + w.id + '&ep=1">첫 화부터 보기</a></div>' +
+      '</section>' +
+      '<h2>회차 <small>총 ' + eps.length + '화</small></h2><ul class="eplist">' +
+      eps.map(function (n) {
+        return '<li><a href="viewer.html?id=' + w.id + '&ep=' + n + '"><img src="assets/epthumb/' + w.id + '-' + n + '.jpg" alt="" loading="lazy">' +
+          '<span><strong>' + n + '화</strong><em>' + w.title + '</em></span><i>보기 ›</i></a></li>';
+      }).join('') + '</ul>' +
+      '<h2>' + (w.id === 'love' ? '등장인물' : '캐릭터 시트') + '</h2><div class="sheets ' + w.id + '">' + sheets + '</div>';
+  </script>
+</body>
+</html>

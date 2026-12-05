@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>웹툰 보기 | 서냥 웹툰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="viewer">
+  <header class="vbar" id="bar">
+    <a id="back" href="index.html">‹ 목록</a>
+    <strong id="title"></strong>
+    <a href="index.html">홈</a>
+  </header>
+  <main class="strip" id="strip"></main>
+  <nav class="epnav" id="epnav"></nav>
+  <div class="jump">
+    <button id="toTop" aria-label="맨 위로">▲</button>
+    <button id="toBottom" aria-label="맨 아래로">▼</button>
+  </div>
+
+  <script src="works.js"></script>
+  <script src="episodes.js"></script>
+  <script src="common.js"></script>
+  <script>
+    var w = findWork(), eps = episodes(w);
+    var ep = eps.indexOf(Number(param('ep'))) >= 0 ? Number(param('ep')) : eps[0];
+    document.title = w.title + ' ' + ep + '화 | 서냥 웹툰';
+    document.getElementById('title').textContent = w.title + ' ' + ep + '화';
+    document.getElementById('back').href = 'work.html?id=' + w.id;
+    document.getElementById('strip').innerHTML = CUTS[w.id][ep].map(function (s, i) {
+      return '<img src="' + cut(w, ep, i + 1) + '" width="' + s[0] + '" height="' + s[1] + '" alt="' + (i + 1) + '번 컷"' + (i > 1 ? ' loading="lazy"' : '') + '>';
+    }).join('');
+    function link(n, label) {
+      return eps.indexOf(n) >= 0 ? '<a class="btn ghost" href="viewer.html?id=' + w.id + '&ep=' + n + '">' + label + '</a>' : '<span class="btn off">' + label + '</span>';
+    }
+    document.getElementById('epnav').innerHTML =
+      (w.naver && w.naver[ep] ? '<a class="rate" href="' + w.naver[ep] + '" target="_blank" rel="noopener">★ 네이버 도전만화에서 별점 남기기</a>' : '') +
+      '<div>' + link(ep - 1, '‹ 이전화') + '<a class="btn" href="work.html?id=' + w.id + '">목록</a>' + link(ep + 1, '다음화 ›') + '</div>';
+
+    document.getElementById('toTop').onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.getElementById('toBottom').onclick = function () { scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); };
+    var last = 0, bar = document.getElementById('bar');
+    addEventListener('scroll', function () {
+      var y = scrollY, end = y + innerHeight > document.body.scrollHeight - 200;
+      bar.classList.toggle('hide', y > last && y > 120 && !end);
+      last = y;
+    }, { passive: true });
+  </script>
+</body>
+</html>

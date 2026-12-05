@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서냥 웹툰 | 이서희 웹툰 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="gnb">
+    <a class="brand" href="index.html">서냥<b>웹툰</b></a>
+    <nav><a href="#works">작품</a><a href="#about">작가소개</a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="추천 작품">
+      <div class="slides" id="slides"></div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section id="works">
+      <div class="row-head">
+        <h2>전체 작품</h2>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all">전체</button>
+          <button data-f="solo">개인작</button>
+          <button data-f="collab">협업작</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section id="about" class="about">
+      <h2>작가 서냥 <small>이서희</small></h2>
+      <p>컷으로 감정의 호흡을 만드는 웹툰 작가입니다.<br>직접 쓰고 그린 개인작과, 출판사와 함께한 협업작을 모았습니다.</p>
+      <ul>
+        <li><b>2023 – 2024</b> 학산문화사 웹툰 그림작가</li>
+        <li><b>2022</b> 네이버 최강자전 파이널 라운드 진출</li>
+      </ul>
+      <p class="links">
+        <a class="btn" href="mailto:tjgml1411@gmail.com">메일 보내기</a>
+        <a class="btn ghost" href="https://www.instagram.com/seonyang22/" target="_blank" rel="noopener">Instagram @seonyang22</a>
+      </p>
+    </section>
+  </main>
+  <footer>© 2026 서냥(이서희). 모든 작품의 무단 전재를 금합니다.</footer>
+
+  <script src="works.js"></script>
+  <script src="episodes.js"></script>
+  <script src="common.js"></script>
+  <script>
+    var grid = document.getElementById('grid');
+    grid.innerHTML = WORKS.map(function (w) {
+      return '<li data-type="' + w.type + '"><a href="work.html?id=' + w.id + '">' +
+        '<span class="thumb"><img src="assets/thumb/' + w.id + '.jpg" alt="' + w.title + ' 썸네일">' + badge(w) + '</span>' +
+        '<strong>' + w.title + '</strong>' +
+        '<span class="credit">' + w.credit + '</span>' +
+        '<span class="meta">' + w.genre + ' · ' + w.amount + '</span></a></li>';
+    }).join('');
+
+    document.getElementById('filters').addEventListener('click', function (e) {
+      var f = e.target.dataset.f;
+      if (!f) return;
+      this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === e.target); });
+      grid.querySelectorAll('li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.type !== f; });
+    });
+
+    var slides = document.getElementById('slides'), dots = document.getElementById('dots');
+    slides.innerHTML = WORKS.map(function (w) {
+      return '<a class="slide" href="work.html?id=' + w.id + '" style="--c:' + w.color + ';--s:' + w.soft + '">' +
+        '<span class="txt">' + badge(w) + '<strong>' + w.title + '</strong><em>' + w.one + '</em><span class="go">작품 보러가기 ›</span></span>' +
+        '<img src="assets/thumb/' + w.id + '.jpg" alt=""></a>';
+    }).join('');
+    dots.innerHTML = WORKS.map(function (w, i) { return '<button aria-label="' + (i + 1) + '번째 작품"></button>'; }).join('');
+    var now = 0, timer;
+    function show(i) {
+      now = (i + WORKS.length) % WORKS.length;
+      slides.querySelectorAll('.slide').forEach(function (s, k) { s.classList.toggle('on', k === now); });
+      dots.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === now); });
+      clearTimeout(timer);
+      timer = setTimeout(function () { show(now + 1); }, 4500);
+    }
+    dots.addEventListener('click', function (e) {
+      var i = Array.prototype.indexOf.call(dots.children, e.target);
+      if (i >= 0) show(i);
+    });
+    show(0);
+  </script>
+</body>
+</html>
