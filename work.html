@@ -27,7 +27,7 @@
     for (var i = 1; i <= w.sheets; i++) sheets += '<img src="assets/sheet/' + w.id + '-' + i + '.jpg" alt="' + w.title + ' 캐릭터 ' + i + '" loading="lazy">';
     document.getElementById('page').innerHTML =
       '<section class="work-head" style="--s:' + w.soft + '">' +
-        '<img src="assets/thumb/' + w.id + '.jpg" alt="' + w.title + ' 썸네일">' +
+        '<img src="assets/thumb/' + w.id + '.jpg?v=2" alt="' + w.title + ' 썸네일">' +
         '<div>' + badge(w) + '<h1>' + w.title + '</h1><p class="credit">' + w.credit + '</p><p>' + w.story + '</p>' +
         '<dl>' + info + '</dl>' +
         '<a class="btn" href="viewer.html?id=' + w.id + '&ep=1">첫 화부터 보기</a></div>' +

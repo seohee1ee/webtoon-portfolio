@@ -112,6 +112,7 @@ footer { padding: 24px 20px; text-align: center; font-size: 13px; color: var(--s
   .grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
   .slide { height: 440px; flex-direction: column-reverse; justify-content: flex-start; }
   .slide img { width: 100%; height: 240px; object-position: center 25%; }
+  .slide img[src*="thumb/redial.jpg"] { object-position: center 75%; }
   .slide .txt { padding: 14px 20px; gap: 6px; justify-content: flex-start; }
   .slide strong { font-size: 30px; }
   .slide em { font-size: 14px; }
