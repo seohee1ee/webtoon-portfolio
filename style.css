@@ -18,11 +18,11 @@ h2 small { font: 400 14px Pretendard, sans-serif; color: var(--sub); margin-left
 
 .gnb { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
   padding: 12px max(20px, calc((100% - 1040px) / 2)); background: rgba(255,255,255,.94); border-bottom: 2px solid var(--line); }
-.brand { font-size: 26px; color: var(--pink-d); }
-.brand b { font-weight: 400; color: var(--ink); margin-left: 4px; }
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; font-size: 34px; line-height: 1; color: var(--pink-d); }
+.brand small { font: 800 10px/1 Pretendard, sans-serif; letter-spacing: .08em; color: var(--ink); margin-top: 4px; }
 .gnb nav { display: flex; gap: 20px; font-weight: 700; font-size: 15px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 60px; }
-section[id] { scroll-margin-top: 70px; }
+section[id] { scroll-margin-top: 80px; }
 
 .badge { display: inline-block; padding: 3px 11px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #fff; line-height: 1.5; }
 .badge.solo { background: var(--pink-d); }
