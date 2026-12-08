@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>서냥 웹툰 | 이서희 웹툰 포트폴리오</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="gnb">
@@ -38,13 +38,6 @@
       </div>
       <ul class="gallery" id="gallery"></ul>
     </section>
-    <dialog class="promo" id="promo">
-      <a class="promo-card" href="#illust" id="promoGo">
-        <span class="collage"><img src="assets/illust/01.jpg" alt=""><img src="assets/illust/03.jpg" alt=""><img src="assets/illust/05.jpg" alt=""><img src="assets/illust/08.jpg" alt=""><img src="assets/illust/10.jpg" alt=""></span>
-        <span class="txt"><span class="badge solo">일러스트</span><strong>Illustration</strong><em>인스타그램 @seonyang22에 올린 그림들</em><span class="go">일러스트 보러가기 ›</span></span>
-      </a>
-      <p class="promo-btns"><button id="promoToday">오늘 하루 보지 않기</button><button id="promoClose">닫기</button></p>
-    </dialog>
     <dialog class="lightbox" id="lightbox"><button aria-label="닫기">✕</button><img alt=""></dialog>
 
     <section id="about" class="about">
@@ -82,9 +75,9 @@
   </main>
   <footer>© 2026 서냥(이서희). 모든 작품의 무단 전재를 금합니다.</footer>
 
-  <script src="works.js"></script>
-  <script src="episodes.js"></script>
-  <script src="common.js"></script>
+  <script src="works.js?v=3"></script>
+  <script src="episodes.js?v=3"></script>
+  <script src="common.js?v=3"></script>
   <script>
     var grid = document.getElementById('grid');
     grid.innerHTML = WORKS.map(function (w) {
@@ -146,12 +139,6 @@
     ['mouseenter', 'touchstart'].forEach(function (ev) { gallery.addEventListener(ev, function () { paused = true; }, { passive: true }); });
     gallery.addEventListener('mouseleave', function () { paused = false; });
 
-    var promo = document.getElementById('promo'), today = new Date().toDateString();
-    if (localStorage.getItem('promoHide') !== today) promo.showModal();
-    document.getElementById('promoClose').onclick = function () { promo.close(); };
-    document.getElementById('promoToday').onclick = function () { localStorage.setItem('promoHide', today); promo.close(); };
-    document.getElementById('promoGo').onclick = function () { promo.close(); };
-    promo.addEventListener('click', function (e) { if (e.target === promo) promo.close(); });
   </script>
 </body>
 </html>

@@ -43,19 +43,6 @@ section[id] { scroll-margin-top: 80px; }
 .slide em { font-style: normal; font-size: 16px; }
 .slide .go { font-weight: 800; font-size: 14px; margin-top: 8px; }
 .slide img { width: 300px; height: 100%; object-fit: cover; object-position: top; }
-.promo { margin: auto; padding: 0; border: 0; border-radius: 22px; width: min(420px, 90vw); overflow: hidden; background: #fff0f4; box-shadow: 0 16px 40px rgba(58,44,51,.3); }
-.promo::backdrop { background: rgba(58,44,51,.55); }
-.promo-card { display: block; }
-.promo .collage { display: flex; gap: 6px; height: 260px; padding: 20px 18px 0; }
-.promo .collage img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: top; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(228,88,122,.18); }
-.promo .collage img:nth-child(even) { margin-top: 16px; height: calc(100% - 16px); }
-.promo .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 24px 20px; }
-.promo strong { font: 34px/1.2 Jua, Pretendard, sans-serif; color: var(--pink-d); }
-.promo em { font-style: normal; font-size: 15px; }
-.promo .go { font-weight: 800; font-size: 14px; }
-.promo-btns { display: flex; border-top: 1px solid var(--line); background: #fff; }
-.promo-btns button { flex: 1; padding: 13px; border: 0; background: none; font: 600 14px Pretendard, sans-serif; color: var(--sub); cursor: pointer; }
-.promo-btns button + button { border-left: 1px solid var(--line); color: var(--ink); font-weight: 800; }
 .more { font-size: 14px; font-weight: 700; color: var(--pink-d); }
 .g-ctrl { display: flex; align-items: center; gap: 8px; }
 .g-ctrl .more { margin-right: 6px; }
@@ -163,8 +150,6 @@ footer { padding: 24px 20px; text-align: center; font-size: 13px; color: var(--s
   .about { padding: 22px; }
   .cv { grid-template-columns: 1fr; }
   .gallery li { flex-basis: 42%; }
-  .promo .collage { height: 210px; }
-  .promo .collage img:nth-child(n+5) { display: none; }
   .gnb nav { gap: 14px; font-size: 14px; }
   .cv li { grid-template-columns: 1fr; }
   .cv li span { grid-column: 1; }

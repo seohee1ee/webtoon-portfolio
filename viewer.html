@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>웹툰 보기 | 서냥 웹툰</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="viewer">
   <header class="vbar" id="bar">
@@ -19,9 +19,9 @@
     <button id="toBottom" aria-label="맨 아래로">▼</button>
   </div>
 
-  <script src="works.js"></script>
-  <script src="episodes.js"></script>
-  <script src="common.js"></script>
+  <script src="works.js?v=3"></script>
+  <script src="episodes.js?v=3"></script>
+  <script src="common.js?v=3"></script>
   <script>
     var w = findWork(), eps = episodes(w);
     var ep = eps.indexOf(Number(param('ep'))) >= 0 ? Number(param('ep')) : eps[0];
