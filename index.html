@@ -33,10 +33,18 @@
     <section id="illust">
       <div class="row-head">
         <h2>일러스트 <small>Instagram @seonyang22</small></h2>
-        <a class="more" href="https://www.instagram.com/seonyang22/" target="_blank" rel="noopener">인스타그램에서 더 보기 ›</a>
+        <span class="g-ctrl"><a class="more" href="https://www.instagram.com/seonyang22/" target="_blank" rel="noopener">인스타그램에서 더 보기 ›</a>
+          <button id="gPrev" aria-label="이전 그림">‹</button><button id="gNext" aria-label="다음 그림">›</button></span>
       </div>
       <ul class="gallery" id="gallery"></ul>
     </section>
+    <dialog class="promo" id="promo">
+      <a class="promo-card" href="#illust" id="promoGo">
+        <span class="collage"><img src="assets/illust/01.jpg" alt=""><img src="assets/illust/03.jpg" alt=""><img src="assets/illust/05.jpg" alt=""><img src="assets/illust/08.jpg" alt=""><img src="assets/illust/10.jpg" alt=""></span>
+        <span class="txt"><span class="badge solo">일러스트</span><strong>Illustration</strong><em>인스타그램 @seonyang22에 올린 그림들</em><span class="go">일러스트 보러가기 ›</span></span>
+      </a>
+      <p class="promo-btns"><button id="promoToday">오늘 하루 보지 않기</button><button id="promoClose">닫기</button></p>
+    </dialog>
     <dialog class="lightbox" id="lightbox"><button aria-label="닫기">✕</button><img alt=""></dialog>
 
     <section id="about" class="about">
@@ -99,10 +107,7 @@
       return '<a class="slide" href="work.html?id=' + w.id + '" style="--c:' + w.color + ';--s:' + w.soft + '">' +
         '<span class="txt">' + badge(w) + '<strong>' + w.title + '</strong><em>' + w.one + '</em><span class="go">작품 보러가기 ›</span></span>' +
         '<img src="assets/thumb/' + w.id + '.jpg?v=2" alt=""></a>';
-    }).join('') +
-      '<a class="slide illust-slide" href="#illust" style="--c:#e4587a;--s:#fff0f4">' +
-        '<span class="txt"><span class="badge solo">일러스트</span><strong>Illustration</strong><em>인스타그램 @seonyang22에 올린 그림들</em><span class="go">일러스트 보러가기 ›</span></span>' +
-        '<span class="collage">' + [1, 3, 5, 8, 10].map(function (n) { return '<img src="assets/illust/' + ('0' + n).slice(-2) + '.jpg" alt="">'; }).join('') + '</span></a>';
+    }).join('');
     var N = slides.children.length;
     dots.innerHTML = Array.prototype.map.call(slides.children, function (s, i) { return '<button aria-label="' + (i + 1) + '번째 배너"></button>'; }).join('');
     var now = 0, timer;
@@ -129,6 +134,24 @@
       box.querySelector('img').src = b.dataset.src; box.showModal();
     });
     box.addEventListener('click', function () { box.close(); });
+
+    function step(d) {
+      var w = gallery.firstElementChild.offsetWidth + 12;
+      if (d > 0 && gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 4) gallery.scrollTo({ left: 0, behavior: 'smooth' });
+      else gallery.scrollBy({ left: d * w, behavior: 'smooth' });
+    }
+    document.getElementById('gPrev').onclick = function () { step(-1); };
+    document.getElementById('gNext').onclick = function () { step(1); };
+    var auto = setInterval(function () { if (!paused) step(1); }, 3000), paused = false;
+    ['mouseenter', 'touchstart'].forEach(function (ev) { gallery.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    gallery.addEventListener('mouseleave', function () { paused = false; });
+
+    var promo = document.getElementById('promo'), today = new Date().toDateString();
+    if (localStorage.getItem('promoHide') !== today) promo.showModal();
+    document.getElementById('promoClose').onclick = function () { promo.close(); };
+    document.getElementById('promoToday').onclick = function () { localStorage.setItem('promoHide', today); promo.close(); };
+    document.getElementById('promoGo').onclick = function () { promo.close(); };
+    promo.addEventListener('click', function (e) { if (e.target === promo) promo.close(); });
   </script>
 </body>
 </html>
