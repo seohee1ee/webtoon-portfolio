@@ -9,7 +9,7 @@
 <body>
   <header class="gnb">
     <a class="brand" href="index.html">서냥<small>WEBTOON PORTFOLIO</small></a>
-    <nav><a href="#works">작품</a><a href="#about">작가소개</a></nav>
+    <nav><a href="#works">작품</a><a href="#illust">일러스트</a><a href="#about">작가소개</a></nav>
   </header>
 
   <main class="wrap">
@@ -29,6 +29,15 @@
       </div>
       <ul class="grid" id="grid"></ul>
     </section>
+
+    <section id="illust">
+      <div class="row-head">
+        <h2>일러스트 <small>Instagram @seonyang22</small></h2>
+        <a class="more" href="https://www.instagram.com/seonyang22/" target="_blank" rel="noopener">인스타그램에서 더 보기 ›</a>
+      </div>
+      <ul class="gallery" id="gallery"></ul>
+    </section>
+    <dialog class="lightbox" id="lightbox"><button aria-label="닫기">✕</button><img alt=""></dialog>
 
     <section id="about" class="about">
       <h2>작가 서냥 <small>이서희</small></h2>
@@ -90,11 +99,15 @@
       return '<a class="slide" href="work.html?id=' + w.id + '" style="--c:' + w.color + ';--s:' + w.soft + '">' +
         '<span class="txt">' + badge(w) + '<strong>' + w.title + '</strong><em>' + w.one + '</em><span class="go">작품 보러가기 ›</span></span>' +
         '<img src="assets/thumb/' + w.id + '.jpg?v=2" alt=""></a>';
-    }).join('');
-    dots.innerHTML = WORKS.map(function (w, i) { return '<button aria-label="' + (i + 1) + '번째 작품"></button>'; }).join('');
+    }).join('') +
+      '<a class="slide illust-slide" href="#illust" style="--c:#e4587a;--s:#fff0f4">' +
+        '<span class="txt"><span class="badge solo">일러스트</span><strong>Illustration</strong><em>인스타그램 @seonyang22에 올린 그림들</em><span class="go">일러스트 보러가기 ›</span></span>' +
+        '<span class="collage">' + [1, 3, 5, 8, 10].map(function (n) { return '<img src="assets/illust/' + ('0' + n).slice(-2) + '.jpg" alt="">'; }).join('') + '</span></a>';
+    var N = slides.children.length;
+    dots.innerHTML = Array.prototype.map.call(slides.children, function (s, i) { return '<button aria-label="' + (i + 1) + '번째 배너"></button>'; }).join('');
     var now = 0, timer;
     function show(i) {
-      now = (i + WORKS.length) % WORKS.length;
+      now = (i + N) % N;
       slides.querySelectorAll('.slide').forEach(function (s, k) { s.classList.toggle('on', k === now); });
       dots.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === now); });
       clearTimeout(timer);
@@ -105,6 +118,17 @@
       if (i >= 0) show(i);
     });
     show(0);
+
+    var gallery = document.getElementById('gallery'), box = document.getElementById('lightbox');
+    for (var n = 1; n <= 12; n++) {
+      var src = 'assets/illust/' + ('0' + n).slice(-2) + '.jpg';
+      gallery.insertAdjacentHTML('beforeend', '<li><button data-src="' + src + '"><img src="' + src + '" alt="서냥 일러스트 ' + n + '" loading="lazy"></button></li>');
+    }
+    gallery.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      box.querySelector('img').src = b.dataset.src; box.showModal();
+    });
+    box.addEventListener('click', function () { box.close(); });
   </script>
 </body>
 </html>
