@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>서냥 웹툰 | 이서희 웹툰 포트폴리오</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="gnb">
@@ -82,7 +82,7 @@
     var grid = document.getElementById('grid');
     grid.innerHTML = WORKS.map(function (w) {
       return '<li data-type="' + w.type + '"><a href="work.html?id=' + w.id + '">' +
-        '<span class="thumb"><img src="assets/thumb/' + w.id + '.jpg?v=2" alt="' + w.title + ' 썸네일">' + badge(w) + '</span>' +
+        '<span class="thumb"><img src="assets/thumb/' + w.id + '.jpg?v=3" alt="' + w.title + ' 썸네일">' + badge(w) + '</span>' +
         '<strong>' + w.title + '</strong>' +
         '<span class="credit">' + w.credit + '</span>' +
         '<span class="meta">' + w.genre + ' · ' + w.amount + '</span></a></li>';
@@ -99,7 +99,7 @@
     slides.innerHTML = WORKS.map(function (w) {
       return '<a class="slide" href="work.html?id=' + w.id + '" style="--c:' + w.color + ';--s:' + w.soft + '">' +
         '<span class="txt">' + badge(w) + '<strong>' + w.title + '</strong><em>' + w.one + '</em><span class="go">작품 보러가기 ›</span></span>' +
-        '<img src="assets/thumb/' + w.id + '.jpg?v=2" alt=""></a>';
+        '<img src="assets/thumb/' + w.id + '.jpg?v=3" alt=""></a>';
     }).join('');
     var N = slides.children.length;
     dots.innerHTML = Array.prototype.map.call(slides.children, function (s, i) { return '<button aria-label="' + (i + 1) + '번째 배너"></button>'; }).join('');
