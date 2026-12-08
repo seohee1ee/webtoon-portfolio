@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>웹툰 보기 | 서냥 웹툰</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="viewer">
   <header class="vbar" id="bar">
@@ -19,9 +19,9 @@
     <button id="toBottom" aria-label="맨 아래로">▼</button>
   </div>
 
-  <script src="works.js?v=3"></script>
-  <script src="episodes.js?v=3"></script>
-  <script src="common.js?v=3"></script>
+  <script src="works.js?v=4"></script>
+  <script src="episodes.js?v=4"></script>
+  <script src="common.js?v=4"></script>
   <script>
     var w = findWork(), eps = episodes(w);
     var ep = eps.indexOf(Number(param('ep'))) >= 0 ? Number(param('ep')) : eps[0];
@@ -38,6 +38,12 @@
       (w.naver && w.naver[ep] ? '<a class="rate" href="' + w.naver[ep] + '" target="_blank" rel="noopener">★ 네이버 도전만화에서 별점 남기기</a>' : '') +
       '<div>' + link(ep - 1, '‹ 이전화') + '<a class="btn" href="work.html?id=' + w.id + '">목록</a>' + link(ep + 1, '다음화 ›') + '</div>';
 
+    if (w.note) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast"><span>💬 ' + w.note + '</span><button aria-label="닫기">✕</button></div>');
+      var toast = document.getElementById('toast');
+      toast.querySelector('button').onclick = function () { toast.classList.add('out'); };
+      setTimeout(function () { toast.classList.add('out'); }, 8000);
+    }
     document.getElementById('toTop').onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); };
     document.getElementById('toBottom').onclick = function () { scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); };
     var last = 0, bar = document.getElementById('bar');
