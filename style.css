@@ -69,7 +69,7 @@ section[id] { scroll-margin-top: 80px; }
 .filters button { padding: 6px 16px; border: 2px solid var(--line); border-radius: 99px; background: #fff; color: var(--sub); font: 700 14px Pretendard, sans-serif; cursor: pointer; }
 .filters button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
 
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 16px; }
 .grid a { display: flex; flex-direction: column; }
 .thumb { position: relative; display: block; aspect-ratio: 210 / 297; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 10px; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s; }
